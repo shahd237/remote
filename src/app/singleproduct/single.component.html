@@ -1,0 +1,17 @@
+<div class="bg-light">
+    <div class="row">
+    <div class="col-lg-6 col-md-12 col-sm-12 p-5">
+        <img [src]="singleproduct.images[0]" alt="" class="w-75 h-75">
+    </div>
+    <div class="col-lg-6 col-md-12 col-sm-12 p-5 mt-5">
+        <h1>{{singleproduct.title}}</h1>
+        <h3>{{singleproduct.price}} $+<span>Free Shiping</span></h3>
+
+        <p>{{singleproduct.description}}</p>
+        <input type="number" class="form-control w-25 mb-2" min="0" [(ngModel)]="amount">
+        <button class="btn btn-success mb-4 me-4" (click)="addproduct(singleproduct,amount)">Add To Cart</button>
+        <button class="btn btn-danger mb-4" (click)="removeproduct(singleproduct,amount)">Remove From Cart</button>
+       
+    </div>
+    </div>
+</div>

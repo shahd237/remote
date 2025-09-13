@@ -1,0 +1,14 @@
+<div class="container">
+    <h1 class="text-center text-success">ALL Category</h1>
+    <div class="row">
+        <div class="col-lg-4 col-md-6 col-sm-12 text-center" 
+        *ngFor="let category of catergories">
+        <div>
+          <img [src]="imgSrc" alt="" class="w-100 h-100">  <!--property binding-->
+          <h2>{{category}}</h2>
+           <button class="btn btn-success" [routerLink]="['/products',category]">ALL Products</button>
+        </div>
+
+        </div>
+    </div>
+</div>

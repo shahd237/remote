@@ -1,0 +1,4 @@
+button:hover{
+    transition: 1.5s;
+    transform: scale(1.2);
+}

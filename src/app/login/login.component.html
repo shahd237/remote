@@ -1,0 +1,10 @@
+<div class=" container-fluid">
+    <form [formGroup]="loginData" class="container" (ngSubmit)="login(loginData)">
+        <label for="">UserName : </label>
+        <input type="text" class="form-control" formControlName="username">
+        <label for="">Password : </label>
+        <input type="password" class="form-control" formControlName="password">
+        <button class="btn btn-success mt-2">Login</button>
+
+    </form>
+</div>

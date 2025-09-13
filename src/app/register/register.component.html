@@ -1,0 +1,27 @@
+<div class="body">
+    <div class="bg-light vh-100">
+        <form [formGroup]="resigterData" class="container" (ngSubmit)="register(resigterData)">
+            <label>FirstName</label>
+            <input type="text" class="form-control" formControlName="firstname" required>
+            <div class="alert alert-danger" role="alert" *ngIf="resigterData.controls.firstname.touched&&resigterData.controls.firstname.invalid">
+                please Start With Captial Letter & number from 3 to 10
+              </div>
+            <label>LastName</label>
+            <input type="text" class="form-control" formControlName="lastname" required>
+            <div class="alert alert-danger" role="alert" *ngIf="resigterData.controls.lastname.touched&&resigterData.controls.lastname.invalid">
+                Please Start With Captial Letter
+            </div>
+            <label>Age</label>
+            <input type="email" class="form-control" formControlName="age" required>
+            <label>E-mail</label>
+            <input type="text" class="form-control" formControlName="email" required>
+            <label>Password</label>
+            <input type="password" class="form-control" formControlName="password" required>
+            <div class="alert alert-danger" role="alert" *ngIf="resigterData.controls.firstname.touched&&resigterData.controls.firstname.invalid">
+                please Enter Strong Password
+              </div>
+
+         <button class="btn btn-success mt-5" (click)="register(resigterData)" [disabled]="resigterData.touched && resigterData.valid">Register</button>
+        </form>
+    </div>
+</div>

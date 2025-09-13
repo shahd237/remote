@@ -1,0 +1,12 @@
+button{
+    margin-top: 20px;
+}
+
+img:hover{
+    transition: 1.5s;
+    transform:scale(1.2);
+}
+button:hover{
+    transition: 1.5s;
+    transform: scale(1.2);
+}
