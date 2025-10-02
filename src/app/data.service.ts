@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import{HttpClient} from '@angular/common/http'
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, count, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -42,15 +42,19 @@ export class DataService {
 
 
    /// Carts
-  private cartcountprivate=new BehaviorSubject<number>(this.getfromlocal())
-  cartcountpublic= this.cartcountprivate.asObservable()
+  public cartcountprivate=new BehaviorSubject<number>(this.getfromlocal())
+  // cartcountpublic= this.cartcountprivate.asObservable()
+  
   addtocart(product:any,amount:number){
+    // this.cartcountprivate.next(this.cartcountprivate.value+amount)
+    // this.settolocal(this.cartcountprivate.value+amount)
     this.cartcountprivate.next(this.cartcountprivate.value+amount)
-    this.settolocal(this.cartcountprivate.value+amount)
   }
+
   removetocart(product:any,amount:number){
+    // this.cartcountprivate.next(this.cartcountprivate.value-amount)
+    // this.settolocal(this.cartcountprivate.value-amount)
     this.cartcountprivate.next(this.cartcountprivate.value-amount)
-    this.settolocal(this.cartcountprivate.value-amount)
   }
 
   settolocal(count:any):any{
@@ -60,7 +64,7 @@ export class DataService {
     let savecount=localStorage.getItem("count")
     return savecount?JSON.parse(savecount):0
   }
-
+ 
 
 
 }

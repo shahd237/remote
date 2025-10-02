@@ -24,9 +24,10 @@ export class NavbarComponent implements OnInit {
     console.log(x)
     this.logined=x;
    })
-   this._DataService.cartcountpublic.subscribe((x)=>{
-    this.cartcount=x;
+   this._DataService.cartcountprivate.subscribe((x)=>{
+    this.cartcount=x
    })
+    
  }
  
   
